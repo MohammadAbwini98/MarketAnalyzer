@@ -1,0 +1,33 @@
+db:
+  host: localhost
+  port: 5432
+  database: goldbot
+  username: mohammadabwini
+  password: ""   # no password required
+
+table: candles
+
+filters:
+  epic: ETHUSD
+
+# Column mapping (edit to match your table):
+columns:
+  time: ts              # <-- change this to your time column (e.g., ts / time / timestamp)
+  close: close
+  vol: vol
+  buyers_pct: buyers_pct
+  sellers_pct: sellers_pct
+  epic: epic
+
+stream:
+  poll_seconds: 10
+  history_hours: 720
+  max_bars: 20000
+  save_every_seconds: 60
+
+analysis:
+  z_window: 50
+  rolling_corr_windows: [20, 50]
+  lag_range: 12
+  forward_horizons: [1, 2]
+  resample_timeframes: ["5min", "15min"]
